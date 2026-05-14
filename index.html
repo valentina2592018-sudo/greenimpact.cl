@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Green Impact</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Bricolage+Grotesque:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <div class="nav-logo-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 90" width="160" height="65" style="display:block">
+        <!-- White background -->
+        <rect width="220" height="90" fill="#ffffff" rx="8"/>
+        <!-- Stem -->
+        <line x1="68" y1="72" x2="68" y2="44" stroke="#4a7a32" stroke-width="3" stroke-linecap="round"/>
+        <!-- Left small leaf -->
+        <path d="M68 44 C60 36 46 30 50 18 C50 18 72 22 70 42 Z" fill="none" stroke="#4a7a32" stroke-width="2.8" stroke-linejoin="round"/>
+        <!-- Right large leaf -->
+        <path d="M68 40 C76 26 96 16 94 6 C94 6 64 8 64 38 Z" fill="none" stroke="#6aaa40" stroke-width="2.8" stroke-linejoin="round"/>
+        <!-- Left vein -->
+        <path d="M58 40 C61 32 64 28 68 44" fill="none" stroke="#4a7a32" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Right vein -->
+        <path d="M82 20 C79 28 73 36 68 44" fill="none" stroke="#6aaa40" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Text: green -->
+        <text x="108" y="50" font-family="Georgia, serif" font-size="26" font-weight="400" letter-spacing="1" fill="#3a5a28">green</text>
+        <!-- Text: impact -->
+        <text x="108" y="68" font-family="Georgia, serif" font-size="13" font-weight="400" letter-spacing="3.5" fill="#5a8040">impact</text>
+      </svg>
+    </div>
+
+  </div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#como-funciona">Cómo funciona</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#mapa">Mapa</a></li>
+    <li><a href="#impacto">Impacto</a></li>
+    <li><a href="#quienes">Quiénes somos</a></li>
+    <li><a href="#sugerencias">Sugerencias</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:9px">
+    <button class="nav-pub" onclick="openOverlay('pub-overlay')">+ Publicar residuo</button>
+    <button class="nav-burger" id="nav-burger" onclick="toggleNav()">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-in">
+    <div class="hero-chip">🌍 Economía Circular · Chile</div>
+    <h1 class="hero-title">Green<span class="eco">Impact</span></h1>
+    <p class="hero-tagline">Si quieres eco innovación, Eco Green Impact es tu solución</p>
+    <p class="hero-desc">Conectamos empresas constructoras con pymes, recicladores y emprendedores para transformar los residuos de construcción en recursos valiosos, reduciendo el impacto ambiental y fomentando la economía circular en Chile.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num" id="stat-ton">0</div><div class="hstat-label">Ton. reutilizadas</div></div>
+      <div class="hstat"><div class="hstat-num" id="stat-co2">0</div><div class="hstat-label">Ton. CO₂ evitadas</div></div>
+      <div class="hstat"><div class="hstat-num" id="stat-tx">0</div><div class="hstat-label">Transacciones</div></div>
+      <div class="hstat"><div class="hstat-num" id="stat-emp">0</div><div class="hstat-label">Publicaciones activas</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="sec-inner">
+    <div class="sec-head fade-in">
+      <div class="sec-chip">📋 Proceso</div>
+      <h2 class="sec-title">¿Cómo funciona Green Impact?</h2>
+      <p class="sec-sub">Un proceso simple y gratuito que une a quienes generan residuos con quienes pueden darles una nueva vida.</p>
+    </div>
+    <div class="cf-grid">
+      <div class="cf-card fade-in"><div class="cf-num">01</div><div class="cf-icon">📦</div><div class="cf-title">Publica tus residuos</div><div class="cf-desc">Las constructoras ingresan los materiales sobrantes: tipo, cantidad, estado, fotos y dirección exacta. En minutos queda visible para toda la comunidad.</div></div>
+      <div class="cf-card fade-in"><div class="cf-num">02</div><div class="cf-icon">🔍</div><div class="cf-title">Busca y filtra</div><div class="cf-desc">Recicladores, pymes y emprendedores filtran por tipo de material, región y modalidad. El mapa muestra la ubicación exacta con fecha y hora de publicación.</div></div>
+      <div class="cf-card fade-in"><div class="cf-num">03</div><div class="cf-icon">💬</div><div class="cf-title">Contáctate</div><div class="cf-desc">Un clic envía un mensaje directo al publicador para coordinar el retiro, intercambio o compra del material. Totalmente gratuito y sin intermediarios.</div></div>
+      <div class="cf-card fade-in"><div class="cf-num">04</div><div class="cf-icon">🌱</div><div class="cf-title">Genera impacto real</div><div class="cf-desc">Cada retiro exitoso evita toneladas de residuos en vertederos. Tu empresa suma impacto ambiental medible ante clientes y reguladores.</div></div>
+    </div>
+    <div class="cf-env fade-in">
+      <div class="env-block"><div class="env-icon">🏭</div><div class="env-title">Menos contaminación</div><div class="env-desc">Los vertederos de construcción liberan metales pesados y CO₂. Al reutilizar o transferir materiales, eliminamos ese impacto de raíz y evitamos la disposición ilegal.</div></div>
+      <div class="env-block"><div class="env-icon">♻️</div><div class="env-title">Recicladores activos</div><div class="env-desc">Los recicladores formalizados son el eslabón clave: procesan lo que no puede reutilizarse directamente, cerrando el ciclo y generando empleo verde en todo Chile.</div></div>
+      <div class="env-block"><div class="env-icon">🌍</div><div class="env-title">Economía circular real</div><div class="env-desc">Green Impact convierte el residuo en recurso, reduciendo la extracción de materias primas vírgenes y el gasto energético asociado a su producción industrial.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOGO -->
+<section id="catalogo">
+  <div class="sec-inner">
+    <div class="sec-head fade-in">
+      <div class="sec-chip">🔍 Catálogo</div>
+      <h2 class="sec-title">Materiales disponibles</h2>
+      <p class="sec-sub">Encuentra materiales reutilizables cerca de ti. Filtra por categoría, región y modalidad.</p>
+    </div>
+    <div class="cat-tabs fade-in" id="cat-tabs">
+      <div class="cat-tab active" data-cat="todos" onclick="filterCat(this)">🌐 Todos</div>
+      <div class="cat-tab" data-cat="Madera" onclick="filterCat(this)">🪵 Madera</div>
+      <div class="cat-tab" data-cat="Metal" onclick="filterCat(this)">🔩 Metal</div>
+      <div class="cat-tab" data-cat="Hormigón" onclick="filterCat(this)">🏗️ Hormigón</div>
+      <div class="cat-tab" data-cat="Cerámico" onclick="filterCat(this)">🏺 Cerámicos</div>
+      <div class="cat-tab" data-cat="Vidrio" onclick="filterCat(this)">🪟 Vidrio</div>
+      <div class="cat-tab" data-cat="Yeso" onclick="filterCat(this)">🧱 Yeso</div>
+      <div class="cat-tab" data-cat="Plástico" onclick="filterCat(this)">🧴 Plástico</div>
+      <div class="cat-tab" data-cat="Eléctrico" onclick="filterCat(this)">⚡ Eléctrico</div>
+      <div class="cat-tab" data-cat="Sanitario" onclick="filterCat(this)">🚿 Sanitario</div>
+      <div class="cat-tab" data-cat="Otros" onclick="filterCat(this)">📦 Otros</div>
+    </div>
+    <div class="cat-filter-bar fade-in">
+      <div class="search-wrap">
+        <span class="srch-icon">🔍</span>
+        <input class="srch-inp" type="text" placeholder="Buscar materiales..." oninput="filterSearch(this.value)"/>
+      </div>
+      <select class="filter-sel" onchange="filterRegion(this.value)">
+        <option value="">Todas las regiones</option>
+        <option>Región Metropolitana</option>
+        <option>Valparaíso</option>
+        <option>Biobío</option>
+        <option>Araucanía</option>
+        <option>Los Lagos</option>
+        <option>Coquimbo</option>
+        <option>Maule</option>
+      </select>
+      <select class="filter-sel" onchange="filterModal(this.value)">
+        <option value="">Todas las modalidades</option>
+        <option>Gratuito</option>
+        <option>Intercambio</option>
+        <option>Venta</option>
+      </select>
+      <button class="btn btn-primary btn-sm" onclick="openOverlay('pub-overlay')">+ Publicar</button>
+    </div>
+    <div class="mats-grid" id="mats-grid"></div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section id="mapa">
+  <div class="sec-inner">
+    <div class="sec-head fade-in">
+      <div class="sec-chip">📍 Mapa interactivo</div>
+      <h2 class="sec-title">Materiales cerca de ti</h2>
+      <p class="sec-sub">Haz clic en cada pin para ver la dirección exacta, tipo de material y fecha/hora de publicación.</p>
+    </div>
+    <div class="map-toolbar fade-in">
+      <button class="map-pub-btn" onclick="openOverlay('pub-overlay')">📍 Publicar mi ubicación</button>
+      <div class="map-count-badge"><div class="pulse"></div><span id="map-count">12 publicaciones activas</span></div>
+    </div>
+    <div class="map-container fade-in">
+      <div id="leaf-map"></div>
+    </div>
+    <div class="map-legend">
+      <div class="leg-item"><div class="leg-dot" style="background:#2aad68"></div> Gratuito</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#e8962a"></div> Intercambio</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#4a7fd4"></div> Venta</div>
+      <div class="leg-item"><span style="font-size:11px;margin-right:3px">📍</span> Clic en pin para ver detalles y contactar</div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section id="impacto">
+  <div class="sec-inner">
+    <div class="sec-head fade-in">
+      <div class="sec-chip">🌍 Impacto ambiental</div>
+      <h2 class="sec-title">Por qué importa reciclar en construcción</h2>
+    </div>
+    <div class="imp-hero fade-in">
+      <div>
+        <div class="imp-hero-title">La construcción genera más del 30% de los residuos sólidos del planeta</div>
+        <div class="imp-hero-desc">Cada año, miles de toneladas de madera, hormigón, metal y cerámica terminan en vertederos chilenos. El 75% de esos materiales podría reutilizarse directamente. Green Impact hace que eso sea posible, simple y medible.<br/><br/>Reciclar en construcción no solo protege el medioambiente: reduce costos operativos, mejora la reputación corporativa y abre nuevas oportunidades de negocio para toda la cadena de valor.</div>
+      </div>
+      <div class="imp-stats">
+        <div class="imp-stat"><div class="imp-stat-num" id="imp-ton">0</div><div class="imp-stat-label">Ton. reutilizadas en Green Impact</div></div>
+        <div class="imp-stat"><div class="imp-stat-num" id="imp-co2">0</div><div class="imp-stat-label">Ton. CO₂ evitadas</div></div>
+        <div class="imp-stat"><div class="imp-stat-num">75%</div><div class="imp-stat-label">De RCD es reutilizable</div></div>
+        <div class="imp-stat"><div class="imp-stat-num" id="imp-tx">0</div><div class="imp-stat-label">Transacciones exitosas</div></div>
+      </div>
+    </div>
+    <div class="imp-cards">
+      <div class="imp-card fade-in"><div class="imp-card-icon">🏢</div><div class="imp-card-title">Beneficio para las empresas</div><div class="imp-card-desc">Reduce gastos de gestión de residuos, evita multas por disposición inadecuada, mejora el perfil ESG y genera ahorros directos en compra de materiales nuevos.</div></div>
+      <div class="imp-card fade-in"><div class="imp-card-icon">🌱</div><div class="imp-card-title">Beneficio para el planeta</div><div class="imp-card-desc">Reutilizar 1 ton. de acero ahorra 1.5 ton. de CO₂. Reciclar hormigón evita la extracción de áridos vírgenes y preserva ecosistemas naturales.</div></div>
+      <div class="imp-card fade-in"><div class="imp-card-icon">👥</div><div class="imp-card-title">Beneficio social</div><div class="imp-card-desc">Formaliza la actividad de recicladores de base, genera empleo verde, democratiza el acceso a materiales asequibles para pymes de todo Chile.</div></div>
+      <div class="imp-card fade-in"><div class="imp-card-icon">📜</div><div class="imp-card-title">Cumplimiento normativo</div><div class="imp-card-desc">La Ley REP y las metas de descarbonización exigen trazabilidad. Green Impact genera reportes automáticos de residuos gestionados para auditores y certificadores.</div></div>
+      <div class="imp-card fade-in"><div class="imp-card-icon">💰</div><div class="imp-card-title">Ahorro económico real</div><div class="imp-card-desc">Una constructora que publica sus sobrantes en vez de pagar retiro puede ahorrar entre $300.000 y $2.000.000 CLP por obra según el volumen.</div></div>
+      <div class="imp-card fade-in"><div class="imp-card-icon">🔄</div><div class="imp-card-title">Economía circular activa</div><div class="imp-card-desc">El modelo circular mantiene materiales en uso el mayor tiempo posible, reduciendo extracción, producción industrial y transporte: los tres principales emisores del sector.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIENES SOMOS -->
+<section id="quienes">
+  <div class="sec-inner">
+    <div class="sec-head fade-in">
+      <div class="sec-chip">🌿 Quiénes Somos</div>
+      <h2 class="sec-title">Construimos un futuro circular</h2>
+      <p class="qs-tagline">Green Impact nace para transformar la forma en que la industria de la construcción gestiona sus residuos. Educamos, conectamos y empoderamos a empresas para que cada material tenga una segunda vida útil.</p>
+    </div>
+    <div class="qs-mv fade-in">
+      <div class="qs-mv-card mis">
+        <div class="qs-mv-icon">🎯</div>
+        <div class="qs-mv-title">Misión</div>
+        <div class="qs-mv-desc">Reducir el impacto ambiental de la construcción facilitando el reuso de materiales sobrantes mediante una plataforma gratuita, accesible y transparente que conecte a constructoras, pymes, recicladores y emprendedores.</div>
+      </div>
+      <div class="qs-mv-card vis">
+        <div class="qs-mv-icon">🔭</div>
+        <div class="qs-mv-title">Visión</div>
+        <div class="qs-mv-desc">Ser la red líder de economía circular en construcción de Latinoamérica, donde ningún material reutilizable termine en un vertedero y cada empresa pueda demostrar su compromiso ecológico.</div>
+      </div>
+    </div>
+    <div class="sec-head fade-in" style="margin-bottom:26px">
+      <div class="sec-chip">📚 Educación en reutilización</div>
+      <h3 class="sec-title" style="font-size:1.55rem">Las 3R de la construcción sostenible</h3>
+      <p class="sec-sub">La construcción genera más del 30% de los residuos sólidos del planeta. Con buenas prácticas, hasta el 75% es reutilizable.</p>
+    </div>
+    <div class="qs-3r fade-in">
+      <div class="qs-r-card"><div class="qs-r-icon">♻️</div><div class="qs-r-title">Reciclar</div><div class="qs-r-desc">Procesar materiales como hormigón, metal o vidrio para crear nuevos productos con propiedades equivalentes o superiores, reduciendo la extracción de recursos vírgenes.</div></div>
+      <div class="qs-r-card"><div class="qs-r-icon">🔄</div><div class="qs-r-title">Reutilizar</div><div class="qs-r-desc">Dar nuevo uso a maderas, ladrillos, puertas o cerámicas en estado óptimo, directamente y sin procesamiento. La forma más eficiente de conservar el valor embebido del material.</div></div>
+      <div class="qs-r-card"><div class="qs-r-icon">📉</div><div class="qs-r-title">Reducir</div><div class="qs-r-desc">Planificar obras para generar menos sobrantes y optimizar la compra de insumos. El residuo que no se genera es el más fácil de gestionar y el que genera mayor ahorro neto.</div></div>
+    </div>
+    <div class="qs-commit fade-in">
+      <div class="qs-commit-label">Nuestro<br/><span>compromiso</span></div>
+      <div class="qs-commit-text">Trabajamos cada día para que ser sustentable sea simple, rentable y medible. Acompañamos a las empresas en su transición ecológica con datos, comunidad y herramientas digitales pensadas para la industria. Cada funcionalidad de Green Impact ha sido diseñada escuchando a constructoras, recicladores y emprendedores reales de Chile. No somos solo una plataforma: somos el puente entre la industria y el futuro que el planeta necesita.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SUGERENCIAS -->
+<section id="sugerencias">
+  <div class="sec-inner">
+    <div class="sec-head fade-in">
+      <div class="sec-chip">💡 Sugerencias</div>
+      <h2 class="sec-title">Tu opinión construye Green Impact</h2>
+      <p class="sec-sub">Ayúdanos a mejorar la plataforma. Tu experiencia es el mejor insumo para crecer.</p>
+    </div>
+    <div class="sug-grid fade-in">
+      <div class="sug-form-card">
+        <div class="sug-card-title">Envíanos tu sugerencia</div>
+        <div class="sug-card-sub">Todas las ideas son bienvenidas. Respondemos en menos de 48 horas.</div>
+        <div class="fg"><label>Tu nombre o empresa</label><input class="fi" type="text" placeholder="Constructora XYZ o Juan Pérez"/></div>
+        <div class="fg"><label>Correo electrónico</label><input class="fi" type="email" placeholder="contacto@empresa.cl"/></div>
+        <div class="fg"><label>Categoría</label>
+          <select class="fi">
+            <option>Mejora de funcionalidad</option><option>Nuevo tipo de material</option>
+            <option>Experiencia de usuario</option><option>Problema técnico</option>
+            <option>Colaboración</option><option>Otro</option>
+          </select>
+        </div>
+        <div class="fg"><label>Tu sugerencia</label><textarea class="fi" placeholder="Cuéntanos tu idea o experiencia..."></textarea></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="showToast('¡Gracias! Tu sugerencia fue enviada 🌿')">Enviar sugerencia</button>
+      </div>
+      <div>
+        <div style="font-family:'Clash Display',sans-serif;font-weight:600;font-size:1rem;color:var(--gr);margin-bottom:18px">Preguntas frecuentes</div>
+        <div class="faq-wrap">
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">¿Green Impact es completamente gratuito? <span class="arrow">▼</span></div><div class="faq-a"><div class="faq-a-in">Sí, Green Impact es 100% gratuito para todos los usuarios. Constructoras, pymes, recicladores y emprendedores pueden publicar, buscar y contactarse sin ningún costo.</div></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">¿Cómo verifican que los materiales existen? <span class="arrow">▼</span></div><div class="faq-a"><div class="faq-a-in">Las publicaciones incluyen fotos, dirección exacta y datos de la empresa. El sistema de valoraciones permite reportar publicaciones incorrectas, manteniendo la confianza de la comunidad.</div></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">¿Quién puede publicar residuos? <span class="arrow">▼</span></div><div class="faq-a"><div class="faq-a-in">Principalmente empresas constructoras, pero también cualquier empresa o persona que tenga materiales de construcción en desuso que quiera reutilizar o regalar.</div></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">¿Cómo coordino el retiro? <span class="arrow">▼</span></div><div class="faq-a"><div class="faq-a-in">Al hacer clic en "Contactar" en cualquier publicación, envías un mensaje directo al publicador para coordinar fecha, hora y logística del retiro. Es comunicación directa entre partes.</div></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">¿Puedo publicar desde regiones fuera de Santiago? <span class="arrow">▼</span></div><div class="faq-a"><div class="faq-a-in">¡Absolutamente! Green Impact está disponible en todo Chile. El mapa interactivo muestra materiales de Arica a Punta Arenas.</div></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">¿Green Impact genera documentos de gestión de residuos? <span class="arrow">▼</span></div><div class="faq-a"><div class="faq-a-in">Sí, estamos desarrollando reportes automáticos para facilitar el cumplimiento de la Ley REP y los requisitos de certificaciones de construcción sostenible.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-in">
+    <div class="footer-top">
+      <div>
+        <div style="margin-bottom:16px">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 90" width="170" height="70" style="display:block">
+            <!-- Transparent/dark bg -->
+            <rect width="220" height="90" fill="transparent"/>
+            <!-- Stem -->
+            <line x1="68" y1="72" x2="68" y2="44" stroke="#6aaa40" stroke-width="3" stroke-linecap="round"/>
+            <!-- Left small leaf -->
+            <path d="M68 44 C60 36 46 30 50 18 C50 18 72 22 70 42 Z" fill="none" stroke="#5a8a30" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- Right large leaf -->
+            <path d="M68 40 C76 26 96 16 94 6 C94 6 64 8 64 38 Z" fill="none" stroke="#7abb4a" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- Left vein -->
+            <path d="M58 40 C61 32 64 28 68 44" fill="none" stroke="#5a8a30" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Right vein -->
+            <path d="M82 20 C79 28 73 36 68 44" fill="none" stroke="#7abb4a" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Text: green -->
+            <text x="108" y="50" font-family="Georgia, serif" font-size="26" font-weight="400" letter-spacing="1" fill="#a8cc80">green</text>
+            <!-- Text: impact -->
+            <text x="108" y="68" font-family="Georgia, serif" font-size="13" font-weight="400" letter-spacing="3.5" fill="#7aaa50">impact</text>
+          </svg>
+        </div>
+        <p class="footer-desc">Plataforma gratuita para la gestión circular de residuos de construcción en Chile. Conectamos constructoras, pymes, recicladores y emprendedores.</p>
+        <div style="margin-top:14px"><span class="eco-tag">🌱 Plataforma verde</span></div>
+      </div>
+      <div class="footer-col"><h5>Plataforma</h5><ul class="footer-links"><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="#mapa">Mapa interactivo</a></li><li><a href="#impacto">Impacto</a></li></ul></div>
+      <div class="footer-col"><h5>Empresa</h5><ul class="footer-links"><li><a href="#quienes">Quiénes somos</a></li><li><a href="#sugerencias">Sugerencias</a></li><li><a href="#">Blog ecológico</a></li><li><a href="#">Prensa</a></li></ul></div>
+      <div class="footer-col"><h5>Legal</h5><ul class="footer-links"><li><a href="#">Términos de uso</a></li><li><a href="#">Privacidad</a></li><li><a href="#">Ley REP</a></li><li><a href="#">Contacto</a></li></ul></div>
+    </div>
+    <!-- APP PROMO BAR -->
+    <div class="app-bar">
+      <a href="https://green-impact2026.lovable.app" target="_blank" rel="noopener" class="app-btn">
+        <div class="app-btn-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 90" width="90" height="36">
+            <rect width="220" height="90" fill="#fff" rx="6"/>
+            <line x1="68" y1="72" x2="68" y2="44" stroke="#4a7a32" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M68 44 C60 36 46 30 50 18 C50 18 72 22 70 42 Z" fill="none" stroke="#4a7a32" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M68 40 C76 26 96 16 94 6 C94 6 64 8 64 38 Z" fill="none" stroke="#6aaa40" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M58 40 C61 32 64 28 68 44" fill="none" stroke="#4a7a32" stroke-width="2" stroke-linecap="round"/>
+            <path d="M82 20 C79 28 73 36 68 44" fill="none" stroke="#6aaa40" stroke-width="2" stroke-linecap="round"/>
+            <text x="108" y="50" font-family="Georgia,serif" font-size="26" fill="#3a5a28">green</text>
+            <text x="108" y="68" font-family="Georgia,serif" font-size="13" letter-spacing="3" fill="#5a8040">impact</text>
+          </svg>
+        </div>
+        <span class="app-btn-label">App</span>
+      </a>
+      <span class="app-prox">Próximamente...</span>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Green Impact SpA · Santiago, Chile · Todos los derechos reservados</div>
+      <span class="eco-tag">🔒 Sitio seguro</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL PUBLICAR -->
+<div class="overlay" id="pub-overlay" onclick="bgClose(event,'pub-overlay')">
+  <div class="modal" style="max-width:550px">
+    <button class="modal-x" onclick="closeOverlay('pub-overlay')">✕</button>
+    <div class="modal-title">📦 Publicar residuo</div>
+    <div class="modal-sub">Completa la información y aparecerá en el catálogo y el mapa al instante.</div>
+    <div class="upload-z" onclick="showToast('Selecciona tus fotos 📷')"><div class="uz-icon">📷</div>Arrastra fotos o haz clic para subir (JPG, PNG · máx. 5)</div>
+    <div class="fg"><label>Nombre del material *</label><input class="fi" id="pub-name" type="text" placeholder="Ej: Madera pino estructural usada"/></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="fg"><label>Categoría *</label>
+        <select class="fi" id="pub-cat">
+          <option>Madera</option><option>Metal</option><option>Hormigón</option><option>Cerámico</option>
+          <option>Vidrio</option><option>Yeso</option><option>Plástico</option><option>Eléctrico</option>
+          <option>Sanitario</option><option>Otros</option>
+        </select>
+      </div>
+      <div class="fg"><label>Estado</label>
+        <select class="fi" id="pub-state"><option>Nuevo</option><option>Muy bueno</option><option>Bueno</option><option>Regular</option></select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="fg"><label>Cantidad estimada</label><input class="fi" id="pub-qty" type="text" placeholder="500 kg / 200 unidades"/></div>
+      <div class="fg"><label>Región</label>
+        <select class="fi" id="pub-region">
+          <option>Región Metropolitana</option><option>Valparaíso</option><option>Biobío</option>
+          <option>Araucanía</option><option>Los Lagos</option><option>Coquimbo</option><option>Maule</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg"><label>Dirección exacta de la obra *</label><input class="fi" id="pub-addr" type="text" placeholder="Av. Las Condes 1250, Santiago"/></div>
+    <div class="fg"><label>Empresa / Nombre de contacto *</label><input class="fi" id="pub-company" type="text" placeholder="Constructora Los Andes S.A."/></div>
+    <div class="fg"><label>Correo de contacto</label><input class="fi" id="pub-email" type="email" placeholder="contacto@empresa.cl"/></div>
+    <div class="fg"><label>Modalidad</label>
+      <div class="msel">
+        <button class="msel-btn active" onclick="setMod(this,'Gratuito')">🆓 Gratuito</button>
+        <button class="msel-btn" onclick="setMod(this,'Intercambio')">🔄 Intercambio</button>
+        <button class="msel-btn" onclick="setMod(this,'Venta')">💵 Venta</button>
+      </div>
+    </div>
+    <input type="hidden" id="pub-mod" value="Gratuito"/>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="publishMaterial()">Publicar ahora</button>
+  </div>
+</div>
+
+<!-- MODAL CONTACTAR -->
+<div class="overlay" id="contact-overlay" onclick="bgClose(event,'contact-overlay')">
+  <div class="modal" style="max-width:450px">
+    <button class="modal-x" onclick="closeOverlay('contact-overlay')">✕</button>
+    <div class="modal-title" id="ct-title">Contactar publicador</div>
+    <div class="modal-sub">Coordina el retiro, intercambio o compra directamente.</div>
+    <div class="ci">
+      <div class="ci-av" id="ct-icon">📦</div>
+      <div><div class="ci-name" id="ct-company">—</div><div class="ci-role" id="ct-detail">—</div></div>
+    </div>
+    <div class="fg"><label>Tu nombre o empresa</label><input class="fi" type="text" placeholder="Recicladora Verde SpA"/></div>
+    <div class="fg"><label>Tu correo</label><input class="fi" type="email" placeholder="contacto@empresa.cl"/></div>
+    <div class="fg"><label>Teléfono (opcional)</label><input class="fi" type="tel" placeholder="+56 9 1234 5678"/></div>
+    <div class="fg"><label>Mensaje</label><textarea class="fi" rows="4" placeholder="Hola, me interesa el material. ¿Podemos coordinar el retiro esta semana?"></textarea></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="sendContact()">Enviar mensaje</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="t-icon">✅</span><span id="t-msg">Listo</span></div>
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ── DATA ──
+const CI = {Madera:'🪵',Metal:'🔩',Hormigón:'🏗️',Cerámico:'🏺',Vidrio:'🪟',Yeso:'🧱',Plástico:'🧴',Eléctrico:'⚡',Sanitario:'🚿',Otros:'📦'};
+const colModal = m => m==='Gratuito'?'#2aad68':m==='Intercambio'?'#e8962a':'#4a7fd4';
+
+// Starts empty — grows as users publish
+let materials = [];
+
+// Live counters (updated on publish / contact)
+let stats = { ton: 0, co2: 0, tx: 0, pubs: 0 };
+
+function updateStats() {
+  document.getElementById('stat-ton').textContent  = stats.ton.toLocaleString('es-CL');
+  document.getElementById('stat-co2').textContent  = stats.co2.toLocaleString('es-CL');
+  document.getElementById('stat-tx').textContent   = stats.tx.toLocaleString('es-CL');
+  document.getElementById('stat-emp').textContent  = stats.pubs.toLocaleString('es-CL');
+  const it = document.getElementById('imp-ton');
+  const ic = document.getElementById('imp-co2');
+  const ix = document.getElementById('imp-tx');
+  if(it) it.textContent = stats.ton.toLocaleString('es-CL');
+  if(ic) ic.textContent = stats.co2.toLocaleString('es-CL');
+  if(ix) ix.textContent = stats.tx.toLocaleString('es-CL');
+  const mc = document.getElementById('map-count');
+  if(mc) mc.textContent = stats.pubs + ' publicaciones activas';
+}
+updateStats();
+
+let activeCat='todos',activeSearch='',activeRegion='',activeModal='';
+
+// ── RENDER CATALOG ──
+function renderMats(list) {
+  const g = document.getElementById('mats-grid');
+  if (!list.length) {
+    g.innerHTML='<div class="no-res">📭 Aún no hay publicaciones. ¡Sé el primero en publicar un residuo!</div>';
+    return;
+  }
+  g.innerHTML = list.map((m,i)=>{
+    const bc = m.modal==='Gratuito'?'b-free':m.modal==='Intercambio'?'b-swap':'b-sale';
+    return `<div class="mat-card" style="animation:cardIn .4s ${i*0.07}s ease both">
+      <div class="mat-img"><span class="mat-bdg ${bc}">${m.modal}</span>${CI[m.cat]||'📦'}</div>
+      <div class="mat-body">
+        <div class="mat-name">${m.name}</div>
+        <div class="mat-meta">
+          <span>📍 ${m.addr}</span>
+          <span>📦 ${m.qty} · ${m.state}</span>
+          <span>🏢 ${m.company}</span>
+          <span>🕐 Publicado ${m.date}</span>
+        </div>
+        <div class="mat-foot"><span class="mat-cat-tag">${m.cat}</span><span class="mat-stars">★★★★★</span></div>
+        <button class="mat-cta" onclick="openContact(${m.id})">💬 Contactar para retirar</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function applyFilters(scroll) {
+  let f = materials;
+  if (activeCat!=='todos') f=f.filter(m=>m.cat===activeCat);
+  if (activeSearch) f=f.filter(m=>m.name.toLowerCase().includes(activeSearch)||m.cat.toLowerCase().includes(activeSearch)||m.addr.toLowerCase().includes(activeSearch));
+  if (activeRegion) f=f.filter(m=>m.region===activeRegion);
+  if (activeModal) f=f.filter(m=>m.modal===activeModal);
+  renderMats(f);
+  if (scroll) {
+    setTimeout(()=>{ document.getElementById('catalogo').scrollIntoView({behavior:'smooth',block:'start'}); }, 60);
+  }
+}
+function filterCat(el){
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  activeCat=el.dataset.cat;
+  applyFilters(true);  // scroll to catalog on category click
+}
+function filterSearch(v){ activeSearch=v.toLowerCase(); applyFilters(false); }
+function filterRegion(v){ activeRegion=v; applyFilters(false); }
+function filterModal(v){ activeModal=v; applyFilters(false); }
+renderMats(materials);
+
+// ── MAP ──
+let lmap, markers=[];
+function initMap(){
+  lmap=L.map('leaf-map',{zoomControl:true}).setView([-33.45,-70.65],5);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://openstreetmap.org">OpenStreetMap</a>',maxZoom:18}).addTo(lmap);
+  renderPins();
+}
+function renderPins(){
+  materials.forEach(addPin);
+}
+function addPin(m){
+  if(!lmap) return;
+  const c=colModal(m.modal);
+  const icon=L.divIcon({
+    className:'',
+    html:`<div style="width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${c};border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="transform:rotate(45deg);font-size:13px">${CI[m.cat]||'📦'}</span></div>`,
+    iconSize:[32,32],iconAnchor:[16,32],popupAnchor:[0,-34]
+  });
+  const popup=`<div style="font-family:sans-serif;min-width:210px;padding:4px 0">
+    <div style="font-weight:700;font-size:.93rem;margin-bottom:4px">${m.name}</div>
+    <div style="font-size:.76rem;color:#888;margin-bottom:8px">${m.cat} · ${m.state}</div>
+    <div style="font-size:.81rem;line-height:1.6;color:#333">
+      📦 <b>${m.qty}</b><br/>
+      🏢 ${m.company}<br/>
+      📍 ${m.addr}<br/>
+      🕐 Publicado ${m.date}
+    </div>
+    <div style="margin:8px 0">
+      <span style="display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700;background:${m.modal==='Gratuito'?'#c6e8d5':m.modal==='Intercambio'?'#fdecd6':'#dde8f5'};color:${c}">${m.modal}</span>
+    </div>
+    <button onclick="openContactById(${m.id})" style="width:100%;padding:8px;border-radius:50px;border:1.5px solid #1a7a4a;background:transparent;color:#1a7a4a;font-size:.81rem;font-weight:700;cursor:pointer;font-family:sans-serif">💬 Contactar para retirar</button>
+  </div>`;
+  L.marker([m.lat,m.lng],{icon}).addTo(lmap).bindPopup(popup,{maxWidth:250});
+}
+document.addEventListener('DOMContentLoaded',()=>{ if(typeof L!=='undefined') initMap(); });
+
+// ── OVERLAYS ──
+function openOverlay(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeOverlay(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+function bgClose(e,id){ if(e.target.id===id) closeOverlay(id); }
+
+// ── CONTACT ──
+function openContact(id){
+  const m=materials.find(x=>x.id===id); if(!m) return;
+  document.getElementById('ct-title').textContent='Contactar: '+m.name;
+  document.getElementById('ct-icon').textContent=CI[m.cat]||'📦';
+  document.getElementById('ct-company').textContent=m.company;
+  document.getElementById('ct-detail').textContent=`${m.cat} · ${m.qty} · ${m.modal} · ${m.addr}`;
+  openOverlay('contact-overlay');
+}
+function openContactById(id){ if(lmap) lmap.closePopup(); openContact(id); }
+function sendContact(){
+  stats.tx++;
+  updateStats();
+  showToast('¡Mensaje enviado! La empresa te contactará pronto 📬');
+  closeOverlay('contact-overlay');
+}
+
+// ── PUBLISH ──
+function setMod(el,val){
+  el.closest('.msel').querySelectorAll('.msel-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('pub-mod').value=val;
+}
+function publishMaterial(){
+  const name=document.getElementById('pub-name').value.trim();
+  const addr=document.getElementById('pub-addr').value.trim();
+  const company=document.getElementById('pub-company').value.trim();
+  if(!name||!addr||!company){ showToast('⚠️ Completa nombre, dirección y empresa','⚠️'); return; }
+  const m={
+    id:Date.now(),
+    name,
+    cat:document.getElementById('pub-cat').value,
+    state:document.getElementById('pub-state').value,
+    qty:document.getElementById('pub-qty').value.trim()||'Ver descripción',
+    region:document.getElementById('pub-region').value,
+    company,
+    modal:document.getElementById('pub-mod').value,
+    addr,
+    email:document.getElementById('pub-email').value.trim(),
+    date:'hace un momento',
+    lat:-33.45+(Math.random()-.5)*9,
+    lng:-70.65+(Math.random()-.5)*7
+  };
+  materials.unshift(m);
+  // Update live counters
+  stats.pubs = materials.length;
+  stats.ton  = Math.round(stats.pubs * 0.8);   // ~0.8 ton per publication
+  stats.co2  = Math.round(stats.pubs * 0.14);  // ~0.14 ton CO₂ per pub
+  updateStats();
+  applyFilters(false);
+  addPin(m);
+  closeOverlay('pub-overlay');
+  showToast('¡Publicación exitosa! Ya aparece en catálogo y mapa 🎉');
+  ['pub-name','pub-addr','pub-company','pub-qty','pub-email'].forEach(id=>document.getElementById(id).value='');
+}
+
+// ── TOAST ──
+let tt;
+function showToast(msg,icon='✅'){
+  document.getElementById('t-msg').textContent=msg;
+  document.getElementById('t-icon').textContent=icon;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(tt);
+  tt=setTimeout(()=>t.classList.remove('show'),3800);
+}
+
+// ── FAQ ──
+function toggleFaq(el){
+  const item=el.parentElement;
+  const was=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!was) item.classList.add('open');
+}
+
+// ── NAV ──
+function scrollTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+let navOpen=false;
+function toggleNav(){
+  navOpen=!navOpen;
+  const nl=document.getElementById('nav-links');
+  navOpen?nl.classList.add('mob-open'):nl.classList.remove('mob-open');
+  document.getElementById('nav-burger').textContent=navOpen?'✕':'☰';
+}
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>{ navOpen=false; document.getElementById('nav-links').classList.remove('mob-open'); document.getElementById('nav-burger').textContent='☰'; });
+});
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>80);
+  document.getElementById('scroll-top').classList.toggle('vis',window.scrollY>400);
+  const secs=['como-funciona','catalogo','mapa','impacto','quienes','sugerencias'];
+  let cur='';
+  secs.forEach(s=>{ const el=document.getElementById(s); if(el&&window.scrollY>=el.offsetTop-100) cur=s; });
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+
+// ── OBSERVERS ──
+const obs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }),{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
